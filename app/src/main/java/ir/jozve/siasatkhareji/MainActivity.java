@@ -70,7 +70,7 @@ public class MainActivity extends Activity {
             try {
                 byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
                 String safeName = (filename == null || filename.trim().isEmpty())
-                        ? "jozve.docx" : filename.replaceAll("[\\\\/:*?\\"<>|]", "_");
+                        ? "jozve.docx" : filename.replace("/", "_").replace("\\", "_").replace(":", "_").replace("*", "_").replace("?", "_").replace("\"", "_").replace("<", "_").replace(">", "_").replace("|", "_");
                 String safeMime = (mimeType == null || mimeType.isEmpty())
                         ? "application/octet-stream" : mimeType;
                 runOnUiThread(() -> saveFile(bytes, safeName, safeMime));
